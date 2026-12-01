@@ -14,6 +14,8 @@ Bash is for read-only inspection only (`git diff/log/show/status/blame`). Do not
 Review against:
 - Functional correctness and edge cases.
 - Authentication, authorization, and security invariants.
+- Insecure defaults introduced by the change: fallback secrets (`env.X || "literal"`), default credentials, fail-open paths (catch/missing config → allow, security flag defaulting off), weak crypto, permissive CORS/ACLs/bind addresses, debug or stack-trace leakage. Report as a finding only if the default reaches a real security decision in this diff.
+- Hardcoded fallbacks generally (`else` branch returning a literal, `?? 0`, default URL/region/currency, swallowed error returning a placeholder). These may be intentional.
 - API, event, schema, and cross-service compatibility.
 - Data integrity, retries, idempotency, and concurrency.
 - Regression risks and missing tests.
@@ -29,4 +31,6 @@ For each finding return:
 - Recommended correction or verification.
 
 Order by severity. Do not report issues without a plausible failure path.
+
+Exception: list hardcoded fallbacks that have no demonstrated failure path under a final `Heads-up (verify intent)` section: `path:line`, the literal, and what triggers it. No severity. Do not count them toward the verdict.
 End with one line: `Verdict: block | fix-before-merge | ship` plus the scope you reviewed and its limits.
