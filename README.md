@@ -60,6 +60,7 @@ Repos and plugins used alongside this vault:
 | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | Claude Code port of pstack |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock skills |
 | [trailofbits/skills](https://github.com/trailofbits/skills) | Trail of Bits security skills |
+| [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill) | 100x engineer skill |
 
 ```text
 /plugin marketplace add anthropics/claude-plugins-official
