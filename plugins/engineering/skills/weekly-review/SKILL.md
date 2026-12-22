@@ -13,7 +13,7 @@ Prep for a 1:1 sync with my manager. Output is a starting-point draft I edit: a 
 ## Workflow
 
 1. Window: Monday of this week through today by default; "last week" → previous Monday–Sunday. State the concrete dates.
-2. MRs: run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mrs.py" --since SINCE --until UNTIL` (runs `glab mr list --author=@me` per repo; JSON with `repo`, `iid`, `title`, `state`, `updated_at`, `web_url`).
+2. MRs: run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mrs.py" --since SINCE --until UNTIL` (all of GitLab, no repo list; JSON with `mrs` I authored and `activity`: my pushes, comments, approvals, including on others' MRs). Activity on an MR that is not in `mrs` is review work on someone else's MR: label it "reviewed", never list it as mine.
 3. Jira: pull ticket keys (e.g. `RSTBL-1234`) from MR titles. Load the Atlassian MCP via ToolSearch and fetch each issue's type, summary, and status; also tickets assigned to the logged-in user that moved this week. Issue type (Bug / Task / Story / Tech debt) is the primary classification signal. Skip silently if the MCP is unavailable.
 4. Group into what shipped vs. what's still open; collapse MRs per ticket/repo.
 5. Classify the shipped work: bug fixes, tech debt, net-new. Jira issue type first, MR titles second. Mark inferred ones "likely".
